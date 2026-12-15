@@ -2,6 +2,7 @@ import React, { Fragment, useState, useEffect } from 'react';
 
 // components 
 import EditTodo from './EditTodo';
+import { API } from '../api';
 
 const ListTodos = () => {
 
@@ -10,7 +11,7 @@ const ListTodos = () => {
     // delete a todo
     const deleteTodo = async (id) => {
         try {
-            const deleteTodo = await fetch(`http://localhost:8000/todos/${id}`, {
+            const deleteTodo = await fetch(`${API}/todos/${id}`, {
                 method: "DELETE"
             });
 
@@ -25,7 +26,7 @@ const ListTodos = () => {
 
     const getTodos = async () => {
         try {
-            const response = await fetch("http://localhost:8000/todos");
+            const response = await fetch(`${API}/todos`);
             const jsonData = await response.json();
             setTodos(jsonData);
         } catch (err) {

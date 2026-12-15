@@ -1,4 +1,5 @@
 import React, { Fragment, useState } from "react";
+import { API } from "../api";
 
 
 const InputTodo = () => {
@@ -9,7 +10,7 @@ const InputTodo = () => {
         e.preventDefault();
         try {
             const body = { description };
-            const response = await fetch("http://localhost:8000/todos", {
+            const response = await fetch(`${API}/todos`, {
                 method: "POST",
                 headers: { "Content-type": "application/json" },
                 body: JSON.stringify(body)
