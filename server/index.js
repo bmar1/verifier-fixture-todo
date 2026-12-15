@@ -80,8 +80,8 @@ app.put('/todos/:id', async (req, res) => {
         if (!check.rows[0].exists) { return res.status(404).send("The ToDo is not available") }
         // if todo available 
         const todo = await pool.query(
-            "update todo set description= $1 where todo_id = $2 returning *",
-            [description, id]
+            "select * from todo where todo_id = $1",
+            [id]
         );
         res.status(200).json(todo.rows)
 
